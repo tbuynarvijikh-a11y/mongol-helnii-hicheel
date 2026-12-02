@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Цэг цэглэлийн үүрэг — Монгол хэлний цахим хичээл</title>
+  <style>
+    :root {
+      --indigo-deep: #132238;
+      --indigo-mid: #1e3a5f;
+      --gold-rich: #d4a017;
+      --gold-light: #f6e299;
+      --coral-red: #b23a3a;
+      --turquoise: #1f8a8c;
+      --parchment: #fdf9f0;
+      --card-bg: rgba(255, 252, 245, 0.96);
+      --ink: #1f1d1a;
+      --muted: #5a534a;
+      --border-gold: rgba(212, 160, 23, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      line-height: 1.65;
+      min-height: 100vh;
+      /* Өнгөлөг, өвөрмөц монгол уламжлалт угалз хээтэй арын фон */
+      background-color: #132238;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(212, 160, 23, 0.24) 0%, transparent 38%),
+        radial-gradient(circle at 88% 15%, rgba(31, 138, 140, 0.28) 0%, transparent 42%),
+        radial-gradient(circle at 82% 85%, rgba(178, 58, 58, 0.26) 0%, transparent 45%),
+        radial-gradient(circle at 20% 80%, rgba(212, 160, 23, 0.18) 0%, transparent 40%),
+        url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23d4a017' stroke-opacity='0.14' stroke-width='1.2'%3E%3Cpath d='M40 8 L72 40 L40 72 L8 40 Z'/%3E%3Ccircle cx='40' cy='40' r='14'/%3E%3Cpath d='M40 0 V16 M40 64 V80 M0 40 H16 M64 40 H80'/%3E%3Ccircle cx='40' cy='40' r='4' fill='%23d4a017' fill-opacity='0.18'/%3E%3C/g%3E%3C/svg%3E");
+      background-attachment: fixed;
+    }
+
+    /* Дээд алтан хээтэй тууз */
+    .top-ornament {
+      height: 10px;
+      background: linear-gradient(90deg, var(--coral-red), var(--gold-rich), var(--turquoise), var(--gold-rich), var(--coral-red));
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 24px 18px 60px;
+    }
+
+    /* Толгой хэсэг */
+    header.hero {
+      background: linear-gradient(135deg, rgba(19, 34, 56, 0.94), rgba(30, 58, 95, 0.92));
+      border: 2px solid var(--gold-rich);
+      border-radius: 20px;
+      padding: 28px 26px;
+      color: #fffaf0;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      margin-bottom: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(212, 160, 23, 0.2);
+      border: 1px solid var(--gold-rich);
+      color: var(--gold-light);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+    }
+
+    .teacher-toggle-btn {
+      background: linear-gradient(135deg, var(--gold-rich), #b8860b);
+      color: #132238;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(212, 160, 23, 0.35);
+      transition: transform 0.15s ease;
+    }
+
+    .teacher-toggle-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    header.hero h1 {
+      font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+      color: #fff;
+      margin-bottom: 8px;
+      letter-spacing: 0.3px;
+    }
+
+    header.hero p.subtitle {
+      color: #e6dec8;
+      font-size: 1.02rem;
+      max-width: 780px;
+    }
+
+    /* Навигацийн цэс */
+    nav.tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+      background: rgba(19, 34, 56, 0.82);
+      padding: 10px;
+      border-radius: 16px;
+      border: 1px solid var(--border-gold);
+      backdrop-filter: blur(8px);
+    }
+
+    .tab-btn {
+      background: transparent;
+      color: #f3ead4;
+      border: 1px solid transparent;
+      padding: 9px 15px;
+      border-radius: 11px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn:hover {
+      background: rgba(212, 160, 23, 0.18);
+      color: var(--gold-light);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--gold-rich), #c49112);
+      color: #132238;
+      box-shadow: 0 4px 14px rgba(212, 160, 23, 0.35);
+    }
+
+    /* Карт бүтэц */
+    .card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-gold);
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 22px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.32rem;
+      color: var(--indigo-deep);
+      border-bottom: 2px solid var(--border-gold);
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+    }
+
+    .section-num {
+      background: var(--coral-red);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 8px;
+    }
+
+    /* Тодорхойлолт карт */
+    .def-box {
+      background: linear-gradient(135deg, #fffdf7, #f7eed9);
+      border-left: 5px solid var(--indigo-mid);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+
+    .def-box h3 {
+      color: var(--indigo-mid);
+      margin-bottom: 6px;
+      font-size: 1.08rem;
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .rule-item {
+      background: #fff;
+      border: 1px solid #e5d8b8;
+      border-radius: 12px;
+      padding: 15px;
+      transition: transform 0.15s;
+    }
+
+    .rule-item:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold-rich);
+    }
+
+    .rule-item h4 {
+      color: var(--coral-red);
+      margin-bottom: 6px;
+      font-size: 1rem;
+    }
+
+    .rule-example-mini {
+      margin-top: 8px;
+      padding: 8px 10px;
+      background: #f9f4e8;
+      border-radius: 8px;
+      font-style: italic;
+      font-size: 0.92rem;
+      color: #332e27;
+    }
+
+    /* Жишээ шинжилгээ */
+    .example-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .ex-btn {
+      background: #f2e8cf;
+      border: 1.5px solid #d5c193;
+      color: var(--indigo-deep);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .ex-btn.active, .ex-btn:hover {
+      background: var(--indigo-mid);
+      color: #fff;
+      border-color: var(--indigo-mid);
+    }
+
+    .example-display {
+      background: #fff;
+      border: 1.5px solid var(--turquoise);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .example-sentence {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--indigo-deep);
+      margin-bottom: 10px;
+      padding: 12px;
+      background: #f0f9f9;
+      border-radius: 10px;
+    }
+
+    .punct-highlight {
+      background: var(--gold-light);
+      color: var(--coral-red);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-weight: 800;
+    }
+
+    /* Сорилт тест */
+    .quiz-item {
+      background: #fff;
+      border: 1px solid #e3d5b5;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-q {
+      font-weight: 700;
+      color: var(--indigo-deep);
+      margin-bottom: 10px;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 8px;
+    }
+
+    .opt-btn {
+      text-align: left;
+      background: #faf6ec;
+      border: 1.5px solid #dfd0ae;
+      padding: 10px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.95rem;
